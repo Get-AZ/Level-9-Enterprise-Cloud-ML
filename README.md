@@ -1,3 +1,5 @@
+![Level 9 Enterprise Cloud ML](./Level%209.png?raw=true)
+
 # Level 9 Enterprise Cloud Machine Learning Deployment
 
 ## Project summary
