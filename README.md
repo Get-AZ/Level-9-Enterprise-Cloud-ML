@@ -2,6 +2,31 @@
 
 # Level 9 Enterprise Cloud Machine Learning Deployment
 
+## System Architecture
+
+```mermaid
+flowchart TD
+  N1["Level 8 MLflow package"]
+  N2["Azure ML model registry"]
+  N3["Managed deployment production-v2"]
+  N4["Direct scoring at zero traffic"]
+  N5["Prediction parity"]
+  N6["Route 100 percent of endpoint traffic"]
+  N7["Verify routed scoring"]
+  N8["Decommission endpoint"]
+  N9["Retained model and evidence"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N5 --> N6
+  N6 --> N7
+  N7 --> N8
+  N2 --> N9
+```
+
+The diagram describes the certified historical deployment. The endpoint and managed compute were subsequently removed.
+
 ## Project summary
 
 This project extended a governed Level 8 MLflow classification package into an Azure Machine Learning managed online endpoint. Registered model `Level_8_Production_Classifier:2` was deployed as `production-v2`, validated through direct scoring at zero endpoint traffic, and then activated as the endpoint's sole 100 percent route.
