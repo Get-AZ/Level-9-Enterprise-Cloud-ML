@@ -6,15 +6,14 @@
 
 ```mermaid
 flowchart TD
-  N1["Level 8 MLflow package"]
-  N2["Azure ML model registry"]
-  N3["Managed deployment production-v2"]
-  N4["Direct scoring at zero traffic"]
-  N5["Prediction parity"]
-  N6["Route 100 percent of endpoint traffic"]
-  N7["Verify routed scoring"]
-  N8["Decommission endpoint"]
-  N9["Retained model and evidence"]
+  N1["Level 8 MLflow model package"]
+  N2["Register model version 2 in Azure ML"]
+  N3["Deploy production-v2 to a managed online endpoint"]
+  N4["Invoke the deployment directly at zero routed traffic"]
+  N5["Compare the Azure prediction with local inference"]
+  N6["Route all endpoint traffic to production-v2"]
+  N7["Verify scoring through the normal endpoint URL"]
+  N8["Delete the endpoint and verify its removal"]
   N1 --> N2
   N2 --> N3
   N3 --> N4
@@ -22,10 +21,9 @@ flowchart TD
   N5 --> N6
   N6 --> N7
   N7 --> N8
-  N2 --> N9
 ```
 
-The diagram describes the certified historical deployment. The endpoint and managed compute were subsequently removed.
+Direct scoring established prediction parity before traffic was routed. The routed request then confirmed that the endpoint served the same prediction. Decommissioning removed the endpoint, deployment, and managed compute. The registered model and certification evidence were retained. Automatic input and output collection did not initialize, and Application Insights was disabled.
 
 ## Project summary
 
