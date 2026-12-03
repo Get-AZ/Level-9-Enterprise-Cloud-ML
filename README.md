@@ -4,9 +4,28 @@
 
 ## System Architecture
 
-![Level 9 Enterprise Cloud ML system architecture](docs/readme-system-architecture.svg)
+```mermaid
+flowchart TD
+  N1["Level 8 MLflow package"]
+  N2["Azure ML model registry"]
+  N3["Managed deployment production-v2"]
+  N4["Direct scoring at zero traffic"]
+  N5["Prediction parity"]
+  N6["Route 100 percent of endpoint traffic"]
+  N7["Verify routed scoring"]
+  N8["Decommission endpoint"]
+  N9["Retained model and evidence"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N5 --> N6
+  N6 --> N7
+  N7 --> N8
+  N2 --> N9
+```
 
-Direct scoring established prediction parity before traffic was routed. The routed request then confirmed that the endpoint served the same prediction. Decommissioning removed the endpoint, deployment, and managed compute. The registered model and certification evidence were retained. Automatic input and output collection did not initialize, and Application Insights was disabled.
+The diagram describes the certified historical deployment. The endpoint and managed compute were subsequently removed.
 
 ## Project summary
 
